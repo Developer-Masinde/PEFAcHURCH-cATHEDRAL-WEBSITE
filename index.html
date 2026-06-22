@@ -190,7 +190,7 @@
       }
       .hero .hero-content button i {
         color: red;
-        font-size: 7.2em;
+        font-size: 1.2em;
       }
       .hero .hero-content button #location {
         color: black;
@@ -230,9 +230,7 @@
         border: 2px solid gold;
         border-radius: 20px;
       }
-      .request-p h4 {
-        color: whitesmoke;
-      }
+
       .h3 {
         justify-self: center;
       }
@@ -275,6 +273,14 @@
         justify-content: center;
         align-items: center;
         text-align: center;
+
+        /* PREVENT CUTTING ON THE RIGHT */
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .hero-content {
+        width: 100%;
+        max-width: 900px;
       }
 
       .hero-content h1 {
@@ -291,13 +297,17 @@
       }
 
       .hero-content button {
-        padding: 5px 13px;
+        padding: 5px 8px;
         background: #b68c05;
         border: none;
         color: black;
         font-weight: bold;
         border-radius: 10px;
         cursor: pointer;
+      }
+      /* MAKING WATCH LIVE LOOK LIKE YOUTUBE */
+      .watch-live-btn {
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
       }
       /* IMPROVING NAV-BAR */
       .nav-bar {
@@ -617,12 +627,11 @@
         }
       }
       #BUTTON-CONTAINER {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        align-items: center;
+        display: flex;
         justify-content: center;
-        margin-left: 30%;
+        align-items: center;
+        width: 100%;
+        padding: 10px;
       }
       .hero-content {
         display: flex;
@@ -633,14 +642,13 @@
 
       .hero-buttons {
         display: flex;
-        justify-content: center; /* centers horizontally */
-        align-items: center; /* centers vertically */
-        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
         width: 100%;
-        margin-top: 20px;
-        margin-bottom: 60px;
+        text-align: center;
       }
-
       .live-arrow {
         font-size: 2rem;
         color: gold;
@@ -666,12 +674,47 @@
       }
 
       .watch-live-btn {
-        background: red;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #ff0000;
         color: white;
-        padding: 15px 25px;
+        padding: 12px 22px;
+        border-radius: 50%; /* makes it circular/pill-shaped */
         border: none;
-        border-radius: 10px;
         font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+        animation: livePulse 1.5s infinite;
+        transition: all 0.2s ease;
+      }
+
+      /* CLICK EFFECT */
+      .watch-live-btn:active {
+        transform: scale(0.92);
+        background: #cc0000;
+      }
+
+      /* HOVER EFFECT */
+      .watch-live-btn:hover {
+        background: #e60000;
+        box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+      }
+
+      /* PULSE ANIMATION */
+      @keyframes livePulse {
+        0% {
+          box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        50% {
+          box-shadow:
+            0 0 25px rgba(255, 0, 0, 1),
+            0 0 50px rgba(255, 0, 0, 0.7);
+        }
+        100% {
+          box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
       }
       .live-dot {
         display: inline-block;
@@ -679,7 +722,7 @@
         height: 10px;
         background: red;
         border-radius: 50%;
-        margin-right: 8px;
+        margin-right: 10px;
         animation: blink 1s infinite;
       }
 
@@ -688,14 +731,370 @@
           opacity: 0;
         }
       }
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        padding: 20px;
+        margin: 20px;
+        background: #0f172a;
+        border: 2px solid gold;
+        border-radius: 15px;
+        color: white;
+      }
+
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER section,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .vision-mission {
+        background: #111827;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid gold;
+      }
+
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER h2,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER h3 {
+        color: gold;
+        text-align: center;
+      }
+
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER p {
+        text-align: center;
+        line-height: 1.6;
+      }
+
+      /* GLOW HOVER EFFECT */
+      /* GOLD PULSE ANIMATION */
+      @keyframes goldPulse {
+        0% {
+          box-shadow: 0 0 5px rgba(255, 215, 0, 0.2);
+          border-color: gold;
+        }
+        50% {
+          box-shadow:
+            0 0 20px rgba(255, 215, 0, 0.8),
+            0 0 40px rgba(255, 215, 0, 0.4);
+          border-color: #ffd700;
+        }
+        100% {
+          box-shadow: 0 0 5px rgba(255, 215, 0, 0.2);
+          border-color: gold;
+        }
+      }
+
+      /* APPLY TO ALL CARDS IN THAT CONTAINER */
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER section,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .card,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .events,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .giving,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .vision,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .mission {
+        transition: all 0.4s ease;
+        border: 2px solid gold;
+      }
+
+      /* HOVER EFFECT */
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER section:hover,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .card:hover,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .events:hover,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .giving:hover,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .vision:hover,
+      #ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER .mission:hover {
+        transform: translateY(-8px) scale(1.02);
+        animation: goldPulse 1.5s infinite;
+      }
+
+      /* when visible */
+      .show {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+
+      .card {
+        background: #1f2937;
+        padding: 12px;
+        border-radius: 10px;
+        margin-top: 10px;
+        border-left: 4px solid gold;
+      }
+      /* REQUEST PORTAL AND REGISTRATION STYLING */
+      .request-p form {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+      }
+
+      .request-p input,
+      .request-p textarea {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        margin-bottom: 15px;
+      }
+
+      .request-p button {
+        width: 100%;
+        background: gold;
+        color: black;
+        font-weight: bold;
+        padding: 12px;
+      }
+
+      #successMessage {
+        color: lime;
+        text-align: center;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+      /* HAMBURGER MENU STYLING */
+      .hamburger {
+        display: none;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+      }
+
+      /* MOBILE NAV */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: block;
+        }
+
+        .nav-bar ul {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 80px;
+          right: 10px;
+          background: #0f172a;
+          width: 200px;
+          padding: 15px;
+          border-radius: 10px;
+        }
+
+        .nav-bar ul.show {
+          display: flex;
+        }
+      }
+      /* HERO-BUTTON UPGRADE */
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+      }
+
+      /* THIS is your main “wrapped bar” */
+      .action-pill {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 18px;
+        background: rgba(255, 215, 0, 0.12);
+        border: 2px solid gold;
+        border-radius: 50px;
+        backdrop-filter: blur(6px);
+        flex-wrap: wrap; /* prevents cutting on small screens */
+      }
+
+      /* Location becomes inside pill */
+      .location {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: black;
+        background: gold;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: bold;
+        white-space: wrap;
+        font-size: large;
+      }
+      .location p {
+        color: black;
+      }
+
+      /* Arrow like YouTube flow */
+      .arrow {
+        color: gold;
+        font-size: 1.4rem;
+        animation: pointLive 1s infinite;
+      }
+
+      /* WATCH LIVE styling (YouTube-like red pill) */
+      .watch-live-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #ff0000;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50%;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+      }
+
+      /* keep link clean */
+      .watch-link {
+        text-decoration: none;
+      }
+      /* STYLING WHATSAPP CHATT BOX */
+      /* WHATSAPP FLOATING CHAT */
+      .whatsapp-chat {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 9999;
+
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        background: #25d366;
+        color: white;
+        text-decoration: none;
+
+        padding: 12px 18px;
+        border-radius: 50px;
+
+        font-weight: bold;
+        font-size: 15px;
+
+        box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+
+        animation: whatsappPulse 1.5s infinite;
+        transition: 0.3s;
+      }
+
+      .whatsapp-chat:hover {
+        transform: scale(1.05);
+        background: #1ebe5d;
+      }
+
+      .whatsapp-icon {
+        font-size: 24px;
+      }
+
+      @keyframes whatsappPulse {
+        0% {
+          box-shadow: 0 0 5px rgba(37, 211, 102, 0.5);
+        }
+
+        50% {
+          box-shadow:
+            0 0 25px rgba(37, 211, 102, 1),
+            0 0 50px rgba(37, 211, 102, 0.6);
+        }
+
+        100% {
+          box-shadow: 0 0 5px rgba(37, 211, 102, 0.5);
+        }
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        .whatsapp-text {
+          display: none;
+        }
+
+        .whatsapp-chat {
+          width: 60px;
+          height: 60px;
+          justify-content: center;
+          border-radius: 50%;
+          padding: 0;
+        }
+      }
+      /* MAKING JUST A FLOATING WHATSpp icon, improve the above css in size for the WhatsAPP icon*/
+      .whatsapp-chat {
+        position: flex;
+        bottom: 15px;
+        right: 15px;
+
+        width: 45px;
+        height: 45px;
+
+        border-radius: 50%;
+        background: #25d366;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 0;
+        z-index: 9999;
+      }
+
+      .whatsapp-chat img {
+        width: 30px;
+        height: 30px;
+      }
+
+      .whatsapp-text {
+        display: none;
+      }
     </style>
   </head>
+  <!-- javascript for hamburger menu -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("nav-links").classList.toggle("show");
+    }
+  </script>
+  <!-- SUBMIT EVENT javascript -->
+  <script>
+    document
+      .getElementById("prayerForm")
+      .addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        console.log("Submit button clicked");
+
+        try {
+          await addDoc(collection(db, "prayerRequests"), {
+            name: document.getElementById("name").value,
+            phone: document.getElementById("phone").value,
+            email: document.getElementById("email").value,
+            request: document.getElementById("request").value,
+            date: new Date().toLocaleString(),
+          });
+
+          console.log("Saved successfully");
+
+          document.getElementById("successMessage").innerHTML =
+            "Prayer Request Submitted Successfully";
+
+          document.getElementById("prayerForm").reset();
+        } catch (error) {
+          console.error(error);
+          alert(error.message);
+        }
+      });
+  </script>
+  <!-- WHATSAPP CHAT BUTTON -->
+  <a
+    href="https://wa.me/254716499037?text=Hello%20PEFA%20Soweto%20Cathedral"
+    class="whatsapp-chat"
+    target="_blank"
+  >
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+      width="10"
+      alt="WhatsApp"
+    />
+    <span class="whatsapp-text">Chat With Us</span>
+  </a>
   <body>
     <div class="nav-bar">
       <div class="logo">
         <img src="./CHURCH.jpg" alt="Church Logo" />
       </div>
-      <ul>
+
+      <!-- HAMBURGER ICON -->
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+      <ul id="nav-links">
         <li><a href="#about">ABOUT</a></li>
         <li><a href="#services">SERVICES</a></li>
         <li><a href="#departments">DEPARTMENTS</a></li>
@@ -708,17 +1107,30 @@
         <p>Raising Disciples, Transforming Lives, Impacting Nations</p>
         <div id="BUTTON-CONTAINER">
           <div class="hero-buttons">
-            <button class="location-btn">
-              <i class="fa-solid fa-location-dot"></i>
-              Nairobi, Lower Savannah
-            </button>
+            <div class="action-pill">
+              <div class="location">
+                <a
+                  href="https://maps.google.com/?q=PEFA+Soweto+Cathedral+Lower+Savannah"
+                  target="_blank"
+                  class="location"
+                >
+                  📍Click for Directions
+                </a>
+              </div>
 
-            <div class="live-arrow">➜</div>
+              <div class="arrow">➜</div>
 
-            <button class="watch-live-btn">
-              <span class="live-dot"></span>
-              WATCH LIVE
-            </button>
+              <a
+                href="https://youtu.be/YnbruFgEyaQ?si=jOdIpraK2p4IWxXU"
+                target="_blank"
+                class="watch-link"
+              >
+                <button class="watch-live-btn">
+                  <span class="live-dot"></span>
+                  🔴 WATCH LIVE
+                </button>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -815,31 +1227,33 @@
     </div>
 
     <div class="request-p">
-      <h4>REQUEST PORTAL</h4>
-      <select name="" id="">
-        <option value="">Prayer request</option>
-        <option value="">Engaging the pastoral office</option>
-        <option value="">Service rendeering request</option>
-        <option value="">Personal concern</option>
-      </select>
-    </div>
+      <h4>PRAYER REQUEST & REGISTRATION</h4>
 
-    <div class="register">
-      <h4>REGISTRATION</h4>
-      <form action="https://youtu.be/pwM9SQhMTxk?si=n2G9YoCD2oylmtzb">
-        <label for="">NAME</label>
-        <input type="text" />
+      <form id="prayerForm">
+        <label>Full Name</label>
+        <input type="text" id="name" required />
 
-        <label for="">TELL</label>
-        <input type="number" />
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required />
 
-        <label for="">MESSAGE</label>
-        <textarea name="" id=""></textarea>
+        <label>Email</label>
+        <input type="email" id="email" />
 
-        <button>SUBMIT</button>
+        <label>Prayer Request</label>
+        <textarea
+          id="request"
+          rows="5"
+          placeholder="Type your prayer request here..."
+          required
+        ></textarea>
+
+        <button type="submit">Submit Prayer Request</button>
       </form>
+
+      <div id="successMessage"></div>
     </div>
-    <div id="ABOUT-VISSION-MISSION-CONTAINER">
+
+    <div id="ABOUT-VISSION-MISSION-EVENTS-GIVING-CONTAINER">
       <section class="about">
         <h2>About PEFA Soweto Cathedral</h2>
         <p>
@@ -858,6 +1272,19 @@
           <p>Making disciples of all nations.</p>
         </div>
       </div>
+      <section class="events">
+        <h2>Upcoming Events</h2>
+        <div class="event-card">
+          <h3>Youth Region Revival</h3>
+          <p>Date: 20 August 2026</p>
+          <p>Time: 2:00 PM</p>
+        </div>
+      </section>
+      <section class="giving">
+        <h2>Give Online</h2>
+        <p>M-Pesa Paybill: 575754</p>
+        <p>Account: TITHE / OFFERING</p>
+      </section>
     </div>
     <section class="stats">
       <div>
