@@ -1057,6 +1057,40 @@
         right:15px;
     }
 }
+     /* VIEW-MORE-VIDEO-GALLERY-BTN */
+     .video-box{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    height:100%;
+}
+
+.video-box video{
+    width:100%;
+    height:180px;
+    object-fit:contain;
+    border-radius:12px;
+}
+
+.video-gallery-btn{
+    margin-top:12px;
+    padding:10px 22px;
+    background:linear-gradient(135deg,#FFD700,#b8860b);
+    color:#000;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:30px;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(255,215,0,.4);
+}
+
+.video-gallery-btn:hover{
+    background:#FFD700;
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(255,215,0,.7);
+}
   </style>
   </head>
   <!-- javascript for hamburger menu -->
@@ -1157,6 +1191,9 @@
     <div id="Container">
       <div id="Video-section">
         <video src="./Masinde-Interview@INCEPTOR.mp4" controls></video>
+        <a href="./videos.html" class="video-gallery-btn">
+         🎥 <b>Click Here to View More Videos</b>
+        </a>
       </div>
 
       <section class="gallery">
